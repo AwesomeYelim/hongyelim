@@ -11,9 +11,9 @@ import { DetailTag } from "@/app/components/DetailTag";
 import "./page.scss";
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 /** 정적 생성 + 1시간 캐시 (ISR) — 요청마다 Firestore를 읽지 않는다 */
@@ -26,7 +26,7 @@ export async function generateStaticParams() {
 }
 
 export default async function page({ params }: Props) {
-  const { slug } = params;
+  const { slug } = await params;
 
   const { post, mdPost } = await getPost(slug);
   if (!post) {
