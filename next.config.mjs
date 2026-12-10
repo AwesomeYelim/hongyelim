@@ -1,9 +1,7 @@
 /** @type { import('next').NextConfig } */
 
 const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ["nodemailer"],
-  },
+  serverExternalPackages: ["nodemailer"],
   webpack: (config, { isServer }) => {
     config.module.rules.push({
       test: /\.svg$/,
