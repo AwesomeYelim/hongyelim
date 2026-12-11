@@ -4,9 +4,22 @@ import { NextResponse } from "next/server";
 import path from "path";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/app/firebase";
+import { getServerSession } from "next-auth";
+
+/** 글을 올릴 수 있는 계정 (블로그 주인) */
+const OWNER = "uiop01900@gmail.com";
 
 export async function POST(req: Request, res: Response) {
+  const session = await getServerSession();
+  if (session?.user?.email !== OWNER) {
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  }
+
   const data = await req.json();
+  /** 제목은 파일 이름·문서 id 로 쓰이므로 입력 폼과 같은 규칙만 받는다 */
+  if (!/^[a-zA-Z0-9]+$/.test(data?.title ?? "")) {
+    return NextResponse.json({ message: "Invalid title" }, { status: 400 });
+  }
   let posts = await getPosts();
 
   const target = posts.find((item) => item.title === data.title);
