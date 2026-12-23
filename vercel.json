@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "src/app/api/daangn/route.ts": {
+      "regions": ["icn1"]
+    }
+  },
   "headers": [
     {
       "source": "/:path*",
