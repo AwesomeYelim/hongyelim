@@ -33,7 +33,8 @@ const search = async (q: string): Promise<Item[]> => {
 
   const html = await res.text();
   const state = html.match(/window\.__remixContext\s*=\s*(\{[\s\S]*?\});<\/script>/);
-  if (!state) return [];
+  // 0건인 검색에도 이 상태는 들어 있다. 없으면 검색 결과가 아닌 페이지(차단·안내)이므로 0건으로 넘기지 않고 실패로 알린다
+  if (!state) throw new Error(`daangn ${res.status}: no search state (${html.length} chars)`);
 
   const found: Node[] = [];
   collect(JSON.parse(state[1]), found);
