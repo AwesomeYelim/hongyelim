@@ -2,6 +2,12 @@
   "functions": {
     "src/app/api/daangn/route.ts": {
       "regions": ["icn1"]
+    },
+    "src/app/api/fruits/route.ts": {
+      "regions": ["icn1"]
+    },
+    "src/app/api/gugus/route.ts": {
+      "regions": ["icn1"]
     }
   },
   "headers": [
