@@ -74,10 +74,11 @@ src/app/
   page.tsx                홈
   posts/                  글 목록, posts/[slug] 글 상세
   archives/  profile/  memo/
-  api/                    글 목록, 글 등록(add), 좋아요(heart), 댓글(comment), NextAuth
+  api/                    글 목록, 글 등록(add), 좋아요(heart), 댓글(comment), NextAuth, PowerSearchEngine 용 검색 프록시(daangn, fruits, gugus)
   components/             NavBar, 태그, 목록, 마크다운 뷰어, 댓글 등
   firebase.ts             Firestore 연결
 src/service/posts.ts      글 읽기 (Firestore + data/md)
+src/service/marketProxy.ts  검색 프록시 공통 부분 (부를 수 있는 사이트, 검색어 검사, 실패 응답)
 src/store/posts.ts        글 목록 상태 (zustand)
 ```
 
